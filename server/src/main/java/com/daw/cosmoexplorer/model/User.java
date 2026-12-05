@@ -1,6 +1,8 @@
 package com.daw.cosmoexplorer.model;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -34,4 +36,10 @@ public class User {
     @ManyToOne 
     @JoinColumn (name="role_id")
     public Role role;
+    public List<Favorite> favorites=new ArrayList<>();
+    public void addFavorite(Favorite f){
+        favorites.add(f);
+        f.user=this;
+    }
+    
 }

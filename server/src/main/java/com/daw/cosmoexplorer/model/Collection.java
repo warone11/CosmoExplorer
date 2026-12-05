@@ -1,6 +1,7 @@
 package com.daw.cosmoexplorer.model;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Entity;
@@ -30,7 +31,7 @@ public class Collection {
     public User user;
     public LocalDateTime createdAt;
     @OneToMany(mappedBy="collection")
-    public List<CollectionItem> favorites;
+    public List<CollectionItem> favorites = new ArrayList<>();
     public void AddFavorite(CollectionItem f) {
         favorites.add(f);
         f.collection=this;

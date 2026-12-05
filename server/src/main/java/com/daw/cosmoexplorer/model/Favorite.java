@@ -2,6 +2,7 @@ package com.daw.cosmoexplorer.model;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -38,8 +39,8 @@ public class Favorite {
     public String url;
     @Column(nullable=false)
     public LocalDateTime createdAt;
-    @OneToMany(mappedBy="collection")
-    public List<CollectionItem> collections;
+    @OneToMany(mappedBy="favorite")
+    public List<CollectionItem> collections = new ArrayList<>();
     public void AddCollection(CollectionItem c) {
         collections.add(c);
         c.favorite=this;

@@ -1,6 +1,6 @@
 package com.daw.cosmoexplorer.model;
 
-import java.security.AuthProvider;
+
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
