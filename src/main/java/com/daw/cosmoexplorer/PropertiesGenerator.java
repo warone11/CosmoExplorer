@@ -5,8 +5,8 @@ import java.nio.file.Path;
 import java.util.Scanner;
 
 public class PropertiesGenerator {
-    public static void GenerateProperties() {
-            System.out.print("No existen las propiedades de la aplicacion, generando");
+    public static boolean GenerateProperties() {
+            System.out.println("No existen las propiedades de la aplicacion, generando");
             StringBuilder sb = new StringBuilder("spring.application.name=crudapi\n");
             Scanner sc = new Scanner(System.in);
             System.out.print("Introduce el nombre de la base de datos: ");
@@ -25,9 +25,13 @@ public class PropertiesGenerator {
                 sb.append("spring.jpa.show-sql=true\n");
             }
             try {
-                Files.writeString(Path.of("/src/main/resources/application.properties"),sb.toString());
+                Files.writeString(Path.of("src", "main", "resources","application.properties"),sb.toString());
+                System.out.println("Propiedades generadas correctamente");
+                return true;
             } catch (Exception e) {
-                System.out.println("No se ha podido crear el archivo de propiedades");
+                System.out.println("No se ha podido crear el archivo de propiedades\n Error: "+e.toString());
+                return false;
+
             }
             
     }
