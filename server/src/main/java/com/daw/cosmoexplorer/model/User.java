@@ -1,0 +1,37 @@
+package com.daw.cosmoexplorer.model;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
+@Entity
+@ToString 
+@Getter 
+@Setter 
+@NoArgsConstructor
+public class User {
+    @Id 
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    public Long id;
+    @Column(nullable = false, unique = true)
+    public String username;
+    @Column(nullable = false, unique = true)
+    public String email;
+
+    public String passwordHash;
+    public boolean enabled;
+    public LocalDateTime createdAt;
+    @ManyToOne 
+    @JoinColumn (name="role_id")
+    public Role role;
+}

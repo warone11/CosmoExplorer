@@ -7,7 +7,7 @@ import java.util.Scanner;
 public class PropertiesGenerator {
     public static boolean GenerateProperties() {
             System.out.println("No existen las propiedades de la aplicacion, generando");
-            StringBuilder sb = new StringBuilder("spring.application.name=crudapi\n");
+            StringBuilder sb = new StringBuilder("spring.application.name=cosmoexplorer\n");
             Scanner sc = new Scanner(System.in);
             System.out.print("Introduce el nombre de la base de datos: ");
             String nombreBaseDeDatos = sc.nextLine();
