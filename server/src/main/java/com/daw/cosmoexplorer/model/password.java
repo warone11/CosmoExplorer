@@ -21,7 +21,7 @@ import lombok.ToString;
 @Getter 
 @Setter 
 @NoArgsConstructor
-public class User {
+public class password {
     @Id 
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     public Long id;
@@ -30,7 +30,7 @@ public class User {
     @Column(nullable = false, unique = true)
     public String email;
 
-    public String passwordHash;
+    public String password;
     public boolean enabled;
     public LocalDateTime createdAt;
     @ManyToOne 

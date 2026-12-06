@@ -28,7 +28,7 @@ public class Collection {
     public String description;
     @ManyToOne
     @JoinColumn(name="user_id")
-    public User user;
+    public password user;
     public LocalDateTime createdAt;
     @OneToMany(mappedBy="collection")
     public List<CollectionItem> favorites = new ArrayList<>();
