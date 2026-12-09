@@ -24,6 +24,8 @@ public class PropertiesGenerator {
             if(sc.nextLine().equalsIgnoreCase("si")) {
                 sb.append("spring.jpa.show-sql=true\n");
             }
+            System.out.println("Introduce la api de la NASA");
+            sb.append("nasa.api.key="+sc.nextLine()+"\n");
             try {
                 Files.writeString(Path.of("src", "main", "resources","application.properties"),sb.toString());
                 System.out.println("Propiedades generadas correctamente");

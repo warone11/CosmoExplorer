@@ -1,0 +1,70 @@
+package com.daw.cosmoexplorer.clients;
+
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+import com.daw.cosmoexplorer.dto.NasaApodDTO;
+
+@Component
+public class NasaClient {
+    
+    private final RestClient restClient;
+
+public NasaClient(@Value("${nasa.api.url}") String apiUrl) {
+
+        // Configurar tiempos máximos de espera
+        SimpleClientHttpRequestFactory factory =
+                new SimpleClientHttpRequestFactory();
+
+        factory.setConnectTimeout(5000);
+        factory.setReadTimeout(10000);
+
+        this.restClient = RestClient.builder()
+                .baseUrl(apiUrl)
+                .requestFactory(factory)
+                .build();
+    }
+
+    // Obtener una publicación por fecha
+    public NasaApodDTO getApodByDate(String date) {
+
+        return restClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .pathSegment(date)
+                        .build())
+                .retrieve()
+                .body(NasaApodDTO.class);
+    }
+
+    // Obtener un listado paginado
+    public List<NasaApodDTO> getApodList(int page, int count) {
+
+        return restClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .queryParam("page", page)
+                        .queryParam("per_page", count)
+                        .build())
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<NasaApodDTO>>() {});
+    }
+
+    // Obtener publicaciones entre dos fechas
+    public List<NasaApodDTO> getApodByRange(String startDate, String endDate) {
+
+        return restClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .queryParam("date_from", startDate)
+                        .queryParam("date_to", endDate)
+                        .queryParam("per_page", 25)
+                        .queryParam("page", 1)
+                        .build())
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<NasaApodDTO>>() {});
+    }
+
+    
+}
