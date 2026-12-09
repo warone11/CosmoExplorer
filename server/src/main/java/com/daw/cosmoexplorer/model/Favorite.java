@@ -28,7 +28,7 @@ public class Favorite {
     public Long id;
     @ManyToOne()
     @JoinColumn(name="user_id")
-    public password user;
+    public User user;
     @Column(nullable=false)
     public LocalDate nasaDate;
     @Column(nullable=false)

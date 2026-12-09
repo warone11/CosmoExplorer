@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.daw.cosmoexplorer.config.JwtUtils;
-import com.daw.cosmoexplorer.model.password;
+import com.daw.cosmoexplorer.model.User;
 import com.daw.cosmoexplorer.repositories.UserRepository;
 
 @RestController
@@ -37,7 +37,7 @@ public class AuthController {
     private JwtUtils jwtUtils;
 
     @PostMapping("/register")
-    public ResponseEntity<?> registerUser(@RequestBody password newUser) {
+    public ResponseEntity<?> registerUser(@RequestBody User newUser) {
         // Verificar si el usuario o email ya existen
         if (userRepository.existsByUsername(newUser.username)) {
             return ResponseEntity.badRequest().body("Error: El nombre de usuario ya está en uso.");
@@ -57,7 +57,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> authenticateUser(@RequestBody password loginRequest) {
+    public ResponseEntity<?> authenticateUser(@RequestBody User loginRequest) {
         // Autenticar con Spring Security
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -83,7 +83,7 @@ public class AuthController {
         // El objeto Authentication contiene el username extraído del token JWT por el filtro
         String username = authentication.getName();
         
-        password user = userRepository.findByUsername(username)
+        User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
         // Limpiar la contraseña antes de enviarla al frontend por seguridad

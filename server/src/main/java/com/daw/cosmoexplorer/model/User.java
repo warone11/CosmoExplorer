@@ -11,6 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,7 +22,7 @@ import lombok.ToString;
 @Getter 
 @Setter 
 @NoArgsConstructor
-public class password {
+public class User {
     @Id 
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     public Long id;
@@ -36,6 +37,7 @@ public class password {
     @ManyToOne 
     @JoinColumn (name="role_id")
     public Role role;
+    @OneToMany(mappedBy="user")
     public List<Favorite> favorites=new ArrayList<>();
     public void addFavorite(Favorite f){
         favorites.add(f);

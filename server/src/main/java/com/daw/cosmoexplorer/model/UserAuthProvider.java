@@ -43,7 +43,7 @@ public class UserAuthProvider {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    public password user;
+    public User user;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

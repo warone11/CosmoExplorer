@@ -4,10 +4,10 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.daw.cosmoexplorer.model.password;
+import com.daw.cosmoexplorer.model.User;
 
-public interface UserRepository extends JpaRepository<password, Long> {
+public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByUsername(String username);
     boolean existsByEmail(String email);
-    Optional<password> findByUsername(String username);
+    Optional<User> findByUsername(String username);
 }
