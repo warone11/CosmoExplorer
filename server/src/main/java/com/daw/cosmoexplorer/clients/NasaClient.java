@@ -13,8 +13,10 @@ import com.daw.cosmoexplorer.dto.NasaApodDTO;
 public class NasaClient {
     
     private final RestClient restClient;
+    private final String apiUrl = "https://science.nasa.gov/wp-json/wp/v2/apod-basic";
+    private final String apiKey;
 
-public NasaClient(@Value("${nasa.api.url}") String apiUrl) {
+public NasaClient(@Value("${nasa.api.key}") String apiKey) {
 
         // Configurar tiempos máximos de espera
         SimpleClientHttpRequestFactory factory =
@@ -27,6 +29,7 @@ public NasaClient(@Value("${nasa.api.url}") String apiUrl) {
                 .baseUrl(apiUrl)
                 .requestFactory(factory)
                 .build();
+        this.apiKey = apiKey;
     }
 
     // Obtener una publicación por fecha
@@ -35,6 +38,7 @@ public NasaClient(@Value("${nasa.api.url}") String apiUrl) {
         return restClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .pathSegment(date)
+                        .queryParam("api_key", apiKey)
                         .build())
                 .retrieve()
                 .body(NasaApodDTO.class);
@@ -47,6 +51,7 @@ public NasaClient(@Value("${nasa.api.url}") String apiUrl) {
                 .uri(uriBuilder -> uriBuilder
                         .queryParam("page", page)
                         .queryParam("per_page", count)
+                        .queryParam("api_key", apiKey)
                         .build())
                 .retrieve()
                 .body(new ParameterizedTypeReference<List<NasaApodDTO>>() {});
@@ -61,6 +66,7 @@ public NasaClient(@Value("${nasa.api.url}") String apiUrl) {
                         .queryParam("date_to", endDate)
                         .queryParam("per_page", 25)
                         .queryParam("page", 1)
+                        .queryParam("api_key", apiKey)
                         .build())
                 .retrieve()
                 .body(new ParameterizedTypeReference<List<NasaApodDTO>>() {});
