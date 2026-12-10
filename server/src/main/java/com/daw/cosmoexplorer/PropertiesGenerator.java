@@ -27,6 +27,7 @@ public class PropertiesGenerator {
             System.out.println("Introduce la api de la NASA");
             sb.append("nasa.api.key="+sc.nextLine()+"\n");
             try {
+                Files.createDirectory(Path.of("src","main","resources"));
                 Files.writeString(Path.of("src", "main", "resources","application.properties"),sb.toString());
                 System.out.println("Propiedades generadas correctamente");
                 return true;
