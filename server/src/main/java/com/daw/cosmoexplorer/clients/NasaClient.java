@@ -9,62 +9,48 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import com.daw.cosmoexplorer.dto.NasaApodDTO;
 
+// Cliente encargado de realizar las peticiones HTTP
+// a la API externa de NASA.
 @Component
 public class NasaClient {
-    
-    private final RestClient restClient;
+        
+        private final RestClient restClient;
 
-public NasaClient(@Value("${nasa.api.url}") String apiUrl) {
+        // Constructor que obtiene la URL de application.properties
+        // y configura el cliente HTTP.
+        public NasaClient(@Value("${nasa.api.url}") String apiUrl) {
 
-        // Configurar tiempos máximos de espera
-        SimpleClientHttpRequestFactory factory =
-                new SimpleClientHttpRequestFactory();
+                // Configurar tiempos máximos de espera
+                SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
 
-        factory.setConnectTimeout(5000);
-        factory.setReadTimeout(10000);
+                // Establecemos los tiempos máximos de conexión y lectura
+                // para evitar esperas indefinidas si la API no responde.
+                factory.setConnectTimeout(5000);
+                factory.setReadTimeout(10000);
 
-        this.restClient = RestClient.builder()
-                .baseUrl(apiUrl)
-                .requestFactory(factory)
-                .build();
-    }
+                this.restClient = RestClient.builder().baseUrl(apiUrl).requestFactory(factory).build();
+        }
 
-    // Obtener una publicación por fecha
-    public NasaApodDTO getApodByDate(String date) {
+        // Obtiene una publicación astronómica de una fecha concreta.
+        // La fecha se recibe en el formato requerido por NASA (yyMMdd).
+        public NasaApodDTO getApodByDate(String date) {
 
-        return restClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .pathSegment(date)
-                        .build())
-                .retrieve()
-                .body(NasaApodDTO.class);
-    }
+                return restClient.get().uri(uriBuilder -> uriBuilder.pathSegment(date).build()).retrieve().body(NasaApodDTO.class);
+        }
 
-    // Obtener un listado paginado
-    public List<NasaApodDTO> getApodList(int page, int count) {
+        // Obtiene un listado paginado de publicaciones.
+        // page indica la página y count la cantidad de resultados.
+        public List<NasaApodDTO> getApodList(int page, int count) {
+        
+                // Convertimos el JSON recibido en una lista de DTO.
+                return restClient.get().uri(uriBuilder -> uriBuilder.queryParam("page", page).queryParam("per_page", count).build()).retrieve().body(new ParameterizedTypeReference<List<NasaApodDTO>>() {});
+        }
 
-        return restClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .queryParam("page", page)
-                        .queryParam("per_page", count)
-                        .build())
-                .retrieve()
-                .body(new ParameterizedTypeReference<List<NasaApodDTO>>() {});
-    }
+        // Obtiene las publicaciones comprendidas entre dos fechas.
+        public List<NasaApodDTO> getApodByRange(String startDate, String endDate) {
 
-    // Obtener publicaciones entre dos fechas
-    public List<NasaApodDTO> getApodByRange(String startDate, String endDate) {
-
-        return restClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .queryParam("date_from", startDate)
-                        .queryParam("date_to", endDate)
-                        .queryParam("per_page", 25)
-                        .queryParam("page", 1)
-                        .build())
-                .retrieve()
-                .body(new ParameterizedTypeReference<List<NasaApodDTO>>() {});
-    }
+                return restClient.get().uri(uriBuilder -> uriBuilder.queryParam("date_from", startDate).queryParam("date_to", endDate).queryParam("per_page", 25).queryParam("page", 1).build()).retrieve().body(new ParameterizedTypeReference<List<NasaApodDTO>>() {});
+        }
 
     
 }
