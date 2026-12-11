@@ -3,6 +3,9 @@ package com.daw.cosmoexplorer.clients;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+
+import com.daw.cosmoexplorer.dto.WeatherDTO;
+
 import org.springframework.beans.factory.annotation.Value;
 @Component
 public class WeatherClient {
@@ -23,7 +26,7 @@ public class WeatherClient {
         this.restClient = RestClient.builder().baseUrl(apiUrl).requestFactory(factory).build();
         }
         public WeatherDTO getWeather(float longitude, float latitude) {
-            restClient.
+            return null;
         }
         
 }
