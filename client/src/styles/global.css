@@ -1,0 +1,30 @@
+body { 
+    margin: 0; 
+    font-family: system-ui, sans-serif; 
+    background: #0f1226; 
+    color: #ebe8f4; 
+}
+.container { 
+    max-width: 1000px; 
+    margin: 0 auto; 
+    padding: 2rem; 
+}
+.navbar { 
+    display: flex; 
+    gap: 2rem; 
+    align-items: center; 
+    padding: 1rem 2rem; 
+    border-bottom: 1px solid #2b3157; 
+}
+.navbar nav { 
+    display: flex; 
+    gap: 1rem; 
+}
+.navbar a { 
+    color: #ebe8f4; 
+    text-decoration: none; 
+}
+.navbar a.active { 
+    color: #f2b45a; 
+    font-weight: bold; 
+}
