@@ -1,8 +1,12 @@
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import Footer from './components/Footer'
 import Home from './pages/Home'
 import Gallery from './pages/Gallery'
 import Weather from './pages/Weather'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
@@ -13,8 +17,12 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/galeria" element={<Gallery />} />
           <Route path="/tiempo" element={<Weather />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Register />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+      <Footer />
     </>
   )
 }

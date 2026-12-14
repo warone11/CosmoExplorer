@@ -24,7 +24,7 @@ export default function Navbar() {
         <div className={`menu ${open ? 'open' : ''}`}>
           <nav className="nav-links">
             <NavLink to="/" end onClick={close}>Inicio</NavLink>
-            <NavLink to="/galeria" onClick={close}>Explorador</NavLink>
+            <NavLink to="/galeria" onClick={close}>Galería</NavLink>
             <NavLink to="/tiempo" onClick={close}>Tiempo</NavLink>
           </nav>
           <div className="nav-auth">

@@ -12,7 +12,7 @@ export default function Home() {
           para saber cuándo conviene mirar al cielo.
         </p>
         <div className="hero-actions">
-          <Link to="/galeria" className="btn">Ir al explorador</Link>
+          <Link to="/galeria" className="btn">Ir a la galería</Link>
           <Link to="/tiempo" className="btn btn-ghost">Ver el tiempo</Link>
         </div>
       </section>
