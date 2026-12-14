@@ -26,6 +26,34 @@ public class PropertiesGenerator {
             }
             System.out.println("Introduce la api de la NASA");
             sb.append("nasa.api.key="+sc.nextLine()+"\n");
+            sb.append("spring.security.oauth2.client.registration.google.client-id=");
+            System.out.println("Introduce id de google");
+            sb.append(sc.nextLine());
+            sb.append("\n");
+            System.out.print("Introduce el secreto de google: ");
+            sb.append("spring.security.oauth2.client.registration.google.client-secret=");
+            sb.append(sc.nextLine());
+            sb.append("\n");
+            sb.append("spring.security.oauth2.client.registration.google.scope=email,profile\n");
+            sb.append("spring.security.oauth2.client.registration.github.client-id=");
+            System.out.println("Introduce id de github");
+            sb.append(sc.nextLine());
+            sb.append("\n");
+            System.out.print("Introduce el secreto de github: ");
+            sb.append("spring.security.oauth2.client.registration.github.client-secret=");
+            sb.append(sc.nextLine());
+            sb.append("\n");
+            sb.append("spring.security.oauth2.client.registration.github.scope=read:user,user:email\n");
+            sb.append("app.frontend.redirect-url=http://localhost:5173/oauth2/callback\n");
+            System.out.println("Introduzca usuario del email");
+            sb.append("spring.mail.host=smtp.gmail.com\nspring.mail.port=587\nspring.mail.username=");
+            sb.append(sc.nextLine());
+            sb.append("\n");
+            System.out.println("Introduzca contraseña del email");
+            sb.append("spring.mail.password=");
+            sb.append(sc.nextLine());
+            sb.append("\nspring.mail.properties.mail.smtp.auth=true\nspring.mail.properties.mail.smtp.starttls.enable=true");
+
             try {
                 Files.createDirectory(Path.of("src","main","resources"));
                 Files.writeString(Path.of("src", "main", "resources","application.properties"),sb.toString());
