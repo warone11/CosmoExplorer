@@ -25,6 +25,9 @@ public class CollectionItem {
     @ManyToOne
     @JoinColumn(name="favorite_id")
     public Favorite favorite;
-
+    public CollectionItem(Collection collection, Favorite favorite) {
+        this.collection = collection;
+        this.favorite = favorite;
+    }
     
 }
