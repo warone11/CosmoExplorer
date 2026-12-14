@@ -18,7 +18,7 @@ public class NasaClient {
     private final String apiUrl = "https://science.nasa.gov/wp-json/wp/v2/apod-basic";
     private final String apiKey;
 
-public NasaClient(@Value("${nasa.api.key}") String apiKey) {
+        public NasaClient(@Value("${nasa.api.key}") String apiKey) {
 
                 // Configurar tiempos máximos de espera
                 SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
@@ -33,20 +33,20 @@ public NasaClient(@Value("${nasa.api.key}") String apiKey) {
                 .requestFactory(factory)
                 .build();
         this.apiKey = apiKey;
-    }
+        }
 
         // Obtiene una publicación astronómica de una fecha concreta.
         // La fecha se recibe en el formato requerido por NASA (yyMMdd).
         public NasaApodDTO getApodByDate(String date) {
 
-        return restClient.get()
+                return restClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .pathSegment(date)
                         .queryParam("api_key", apiKey)
                         .build())
                 .retrieve()
                 .body(NasaApodDTO.class);
-    }
+        }
 
         // Obtiene un listado paginado de publicaciones.
         // page indica la página y count la cantidad de resultados.

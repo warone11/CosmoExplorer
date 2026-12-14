@@ -5,15 +5,13 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 import com.daw.cosmoexplorer.dto.WeatherDTO;
-
-import org.springframework.beans.factory.annotation.Value;
 @Component
 public class WeatherClient {
     private final RestClient restClient;
-
+    private static final String apiUrl="https://api.open-meteo.com/v1/forecast?hourly=temperature_2m,wind_speed_10m,precipitation,visibility,cloud_cover";
         // Constructor que obtiene la URL de application.properties
         // y configura el cliente HTTP.
-        public WeatherClient(@Value("${weather.api.url}") String apiUrl) {
+        public WeatherClient() {
 
         // Configurar tiempos máximos de espera
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
@@ -25,8 +23,17 @@ public class WeatherClient {
 
         this.restClient = RestClient.builder().baseUrl(apiUrl).requestFactory(factory).build();
         }
-        public WeatherDTO getWeather(float longitude, float latitude) {
-            return null;
+        public WeatherDTO getWeather(float longitude, float latitude, String timezone) {
+            return restClient.get()
+                .uri(uriBuilder -> uriBuilder
+                    .queryParam("hourly","temperature_2m,wind_speed_10m,precipitation,visibility,cloud_cover")
+                    .queryParam("longitude",longitude)
+                    .queryParam("latitude",latitude)
+                    .queryParam("timezone",timezone)
+                    .build())
+                .retrieve()
+                .body(WeatherDTO.class);
+
         }
         
 }
