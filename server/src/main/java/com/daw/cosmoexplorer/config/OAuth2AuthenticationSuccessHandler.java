@@ -1,9 +1,11 @@
 package com.daw.cosmoexplorer.config;
 
 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.UUID;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,10 +20,9 @@ import com.daw.cosmoexplorer.model.User;
 import com.daw.cosmoexplorer.repositories.RoleRepository;
 import com.daw.cosmoexplorer.repositories.UserRepository;
 
-import java.io.IOException;
-import java.time.LocalDateTime;
-import java.util.Map;
-import java.util.UUID;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Component
 public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
@@ -79,7 +80,7 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
         User user = userRepository.findByEmail(finalEmail)
                 .orElseGet(() -> createOAuthUser(finalUsernameBase, finalEmail));
 
-        String token = jwtUtils.generateToken(user.getUsername());
+        String token = jwtUtils.generateToken(user.username);
 
         String targetUrl = UriComponentsBuilder.fromUriString(frontendRedirectUrl)
                 .queryParam("token", token)
@@ -99,13 +100,13 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
         }
 
         User newUser = new User();
-        newUser.setUsername(uniqueUsername);
-        newUser.setEmail(email);
+        newUser.username=uniqueUsername;
+        newUser.email=email;
         // Contraseña aleatoria cifrada porque el login ocurre vía proveedor OAuth2
-        newUser.setPassword(passwordEncoder.encode(UUID.randomUUID().toString()));
-        newUser.setEnabled(true);
-        newUser.setCreatedAt(LocalDateTime.now());
-        newUser.setRole(userRole);
+        newUser.password=passwordEncoder.encode(UUID.randomUUID().toString());
+        newUser.enabled=true;
+        newUser.createdAt=LocalDateTime.now();
+        newUser.role=userRole;
 
         return userRepository.save(newUser);
     }
