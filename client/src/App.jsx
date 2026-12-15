@@ -7,6 +7,7 @@ import Weather from './pages/Weather'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import NotFound from './pages/NotFound'
+import ApodDetail from './pages/ApodDetail'
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/galeria" element={<Gallery />} />
+          <Route path="/galeria/:date" element={<ApodDetail />} />
           <Route path="/tiempo" element={<Weather />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Register />} />
