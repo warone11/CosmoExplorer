@@ -22,10 +22,12 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable()) // Deshabilitado para APIs REST stateless
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests(auth -> auth
                 // Rutas públicas (Invitados)
-                .requestMatchers("/api/auth/**", "/api/nasa/**", "/api/weather/**").permitAll()
+                .requestMatchers(
+                    "/api/auth/**", "/api/nasa/**", "/api/weather/**", "/oauth2/**","/login/oauth2/**"
+                ).permitAll()
                 // Rutas exclusivas de administrador
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 // El resto requiere estar autenticado (ROLE_USER o ROLE_ADMIN)

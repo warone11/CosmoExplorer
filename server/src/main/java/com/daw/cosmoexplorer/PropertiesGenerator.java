@@ -1,5 +1,6 @@
 package com.daw.cosmoexplorer;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Scanner;
@@ -53,9 +54,15 @@ public class PropertiesGenerator {
             sb.append("spring.mail.password=");
             sb.append(sc.nextLine());
             sb.append("\nspring.mail.properties.mail.smtp.auth=true\nspring.mail.properties.mail.smtp.starttls.enable=true");
-
-            try {
+            try{
                 Files.createDirectory(Path.of("src","main","resources"));
+            } catch(IOException e){
+                
+            }
+            
+            try {
+                
+                
                 Files.writeString(Path.of("src", "main", "resources","application.properties"),sb.toString());
                 System.out.println("Propiedades generadas correctamente");
                 return true;
