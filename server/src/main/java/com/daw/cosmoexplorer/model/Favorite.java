@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -33,13 +34,15 @@ public class Favorite {
     public LocalDate nasaDate;
     @Column(nullable=false)
     public String title;
-    @Column(nullable=false)
+    // las explicaciones de la NASA superan los 255 caracteres de un varchar normal
+    @Column(nullable=false, columnDefinition="TEXT")
     public String explanation;
-    @Column(nullable=false)
+    @Column(nullable=false, length=1024)
     public String url;
     @Column(nullable=false)
     public LocalDateTime createdAt;
-    @OneToMany(mappedBy="favorite")
+    // al borrar un favorito se quitan también de las colecciones donde estaba
+    @OneToMany(mappedBy="favorite", cascade = CascadeType.REMOVE)
     public List<CollectionItem> collections = new ArrayList<>();
     public void AddCollection(CollectionItem c) {
         collections.add(c);

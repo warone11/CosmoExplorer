@@ -11,6 +11,11 @@ import ApodDetail from './pages/ApodDetail'
 import AdminRoute from './components/AdminRoute'
 import Admin from './pages/Admin'
 import ErrorBoundary from './components/ErrorBoundary'
+import ProtectedRoute from './components/ProtectedRoute'
+import Favorites from './pages/Favorites'
+import Collections from './pages/Collections'
+import CollectionDetail from './pages/CollectionDetail'
+import Community from './pages/Community'
 
 export default function App() {
   const location = useLocation()
@@ -26,6 +31,10 @@ export default function App() {
           <Route path="/tiempo" element={<Weather />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Register />} />
+          <Route path="/favoritos" element={<ProtectedRoute><Favorites /></ProtectedRoute>} />
+          <Route path="/colecciones" element={<ProtectedRoute><Collections /></ProtectedRoute>} />
+          <Route path="/colecciones/:id" element={<ProtectedRoute><CollectionDetail /></ProtectedRoute>} />
+          <Route path="/comunidad" element={<ProtectedRoute><Community /></ProtectedRoute>} />
           <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
           <Route path="*" element={<NotFound />} />
         </Routes>

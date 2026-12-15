@@ -29,9 +29,9 @@ export default function Home() {
           text="Consulta el tiempo y recibe una recomendación."
         />
         <FeatureCard
-          to="/login"
-          title="Tu cuenta"
-          text="Inicia sesión o crea una cuenta para acceder a tu perfil."
+          to="/colecciones"
+          title="Colecciones"
+          text="Guarda tus imágenes favoritas, organízalas y descubre las de otros usuarios."
         />
       </section>
     </>

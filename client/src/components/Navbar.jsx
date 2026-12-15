@@ -36,6 +36,14 @@ export default function Navbar() {
             <NavLink to="/" end onClick={close}>Inicio</NavLink>
             <NavLink to="/galeria" onClick={close}>Galería</NavLink>
             <NavLink to="/tiempo" onClick={close}>Tiempo</NavLink>
+            {/* secciones personales: solo con la sesión iniciada */}
+            {isAuthenticated && (
+              <>
+                <NavLink to="/favoritos" onClick={close}>Favoritos</NavLink>
+                <NavLink to="/colecciones" end onClick={close}>Colecciones</NavLink>
+                <NavLink to="/comunidad" onClick={close}>Comunidad</NavLink>
+              </>
+            )}
             {/*solo los administradores ven este enlace */}
             {isAdmin && <NavLink to="/admin" onClick={close}>Administración</NavLink>}
           </nav>

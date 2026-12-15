@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -30,7 +31,10 @@ public class Collection {
     @JoinColumn(name="user_id")
     public User user;
     public LocalDateTime createdAt;
-    @OneToMany(mappedBy="collection")
+    // true = visible para el resto de usuarios; null (colecciones antiguas) se trata como privada
+    public Boolean shared = false;
+    // al borrar la colección se borran sus elementos (si no, la BD rechaza el borrado)
+    @OneToMany(mappedBy="collection", cascade = CascadeType.REMOVE)
     public List<CollectionItem> favorites = new ArrayList<>();
     public void AddFavorite(CollectionItem f) {
         favorites.add(f);

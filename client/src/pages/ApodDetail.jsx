@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ApodMedia from '../components/ApodMedia'
+import FavoriteButton from '../components/FavoriteButton'
 import Status from '../components/Status'
 import { getApodByDate } from '../services/nasaService'
 
@@ -74,6 +75,7 @@ export default function ApodDetail() {
           <p className="muted">{apod.date}</p>
           <h1>{apod.title}</h1>
           <ApodMedia apod={apod} />
+          <FavoriteButton apod={apod} />
           <p className="apod-explanation"><HtmlSeguro html={apod.explanation} /></p>
           {apod.copyright && <p className="muted">© <HtmlSeguro html={apod.copyright} /></p>}
         </article>
