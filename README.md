@@ -35,4 +35,19 @@ Web application in springboot for managing NASA photos and cheking the weather.
 - ```POST /api/auth/login``` Logs in a user
 - ```POST /api/auth/logout``` Logs out a user
 - ```GET /api/auth/me``` Gets the current user
+- ```GET /api/auth/forgot-password``` Sends an email to the user with a link to reset the password
+- ```POST /api/auth/reset-password``` Resets the password of a user
+- ```GET /api/auth/confirm``` Confirms the account of a user
+### Nasa
+- ```GET /api/nasa/apod/{date}``` Gets a photo of the day by date
+- ```GET /api/nasa/apod``` Gets the latest photo of the day
+- ```GET /api/nasa/apod/list?page=1&count=10``` Gets a list of photos of the day
+- ```GET /api/nasa/apod/range?startDate=...&endDate=...``` Gets a list of photos of the day between two dates
+- ```GET /api/nasa/apod/random?count=5``` Gets a random list of photos of the day
 
+### Weather
+- ```GET /api/weather?latitude=...&longitude=...&timezone``` Gets the current weather of a location and ajusted to timezone
+
+### Summary Reports
+
+- ```POST /api/reports/summary/send``` Sends a summary report to the user with the last 7 days of activity
