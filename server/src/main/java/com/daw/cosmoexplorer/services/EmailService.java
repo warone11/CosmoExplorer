@@ -1,4 +1,4 @@
-package com.daw.cosmoexplorer;
+package com.daw.cosmoexplorer.services;
 
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
