@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.daw.cosmoexplorer.config.JwtUtils;
+import com.daw.cosmoexplorer.dto.UserDTO;
 import com.daw.cosmoexplorer.model.Role;
 import com.daw.cosmoexplorer.model.User;
 import com.daw.cosmoexplorer.repositories.RoleRepository;
@@ -81,6 +82,7 @@ public class AuthController {
         try {
             authTokenService.sendAccountConfirmationEmail(user);
         } catch (MailException e) {
+            System.err.println("Error al enviar el correo de confirmación: " + e.getMessage());
             return ResponseEntity.ok(Map.of("message",
                     "Cuenta creada, pero no se pudo enviar el correo de confirmación. Contacta con un administrador."));
         }
@@ -119,10 +121,8 @@ public class AuthController {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
-        // Limpiar la contraseña antes de enviarla al frontend por seguridad
-        user.password=null;
-
-        return ResponseEntity.ok(user);
+        // Devolvemos un DTO: sin contraseña y sin la lista de favoritos (evita recursión infinita al serializar)
+        return ResponseEntity.ok(UserDTO.from(user));
     }
     @PostMapping("/logout")
     public ResponseEntity<?> logoutUser() {

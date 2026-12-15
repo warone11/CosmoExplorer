@@ -46,7 +46,11 @@ export default function Admin() {
     setError('')
 
     getUsers(page, PER_PAGE)
-      .then((result) => { if (!cancelled) setData(result) })
+      .then((result) => {
+        if (cancelled) return
+        if (!Array.isArray(result?.content)) throw new Error('Respuesta inesperada del servidor')
+        setData(result)
+      })
       .catch((e) => { if (!cancelled) setError(e.message) })
       .finally(() => { if (!cancelled) setLoading(false) })
 
@@ -60,7 +64,7 @@ export default function Admin() {
     setBusyId(id)
     try {
       const updated = await action()
-      setData((d) => ({ ...d, content: d.content.map((u) => (u.id === updated.id ? updated : u)) }))
+      if (updated?.id) setData((d) => ({ ...d, content: d.content.map((u) => (u.id === updated.id ? updated : u)) }))
       setStatsReload((n) => n + 1)
     } catch (e) {
       setActionError(e.message)
@@ -102,7 +106,7 @@ export default function Admin() {
       <Status loading={loading} error={error} onRetry={() => setAttempt(attempt + 1)} />
       {actionError && <p className="status status-error" role="alert">{actionError}</p>}
 
-      {!loading && !error && data && (
+      {!loading && !error && Array.isArray(data?.content) && (
         <>
           <div className="table-wrap">
             <table className="admin-table">
@@ -118,7 +122,7 @@ export default function Admin() {
               <tbody>
                 {data.content.map((u) => (
                   <tr key={u.id}>
-                    <td>{u.username}{u.id === me.id && <span className="muted"> (tú)</span>}</td>
+                    <td>{u.username}{u.id === me?.id && <span className="muted"> (tú)</span>}</td>
                     <td>{u.email}</td>
                     <td>
                       <select
