@@ -1,14 +1,24 @@
 # CosmoExplorer
 Web application in springboot for managing NASA photos and cheking the weather.
 
-## Installation
+## Installation - backend
 1. Clone the repository
 2. Create a database
 3. Get the NASA API key
 4. Open the editor with the folder ```server``` as *root*.
 5. Run the application
 6. Input the values requested in the terminal to generate the ```application.properties```, after that the application will run
+7. Execute this MySQL code:
 
+```USE insert your db_name here;```
+
+```ALTER TABLE favorite MODIFY explanation TEXT NOT NULL;```
+
+```ALTER TABLE favorite MODIFY url VARCHAR(1024) NOT NULL;```
+
+## Installation - frontend
+1. 
+2. 
 
 ## End points
 ### Admin:
