@@ -10,5 +10,5 @@ export default function ApodMedia({ apod }) {
     return <a className="btn" href={apod.url} target="_blank" rel="noreferrer">Ver vídeo</a>
   }
 
-  return <img className="apod-media" src={apod.hdurl || apod.url} alt={apod.title} />
+  return <img className="apod-media" src={apod.url || apod.hdurl} alt={apod.title} />
 }

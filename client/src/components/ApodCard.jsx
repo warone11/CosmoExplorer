@@ -10,7 +10,7 @@ export default function ApodCard({ apod }) {
       {type === 'video' ? (
         <div className="apod-miniatura apod-miniatura-video">▶ Vídeo</div>
       ) : (
-        <img className="apod-miniatura" src={apod.url} alt="" loading="lazy" />
+        <img className="apod-miniatura" src={apod.hdurl} alt="" loading="lazy" />
       )}
       <div className="apod-body">
         <h3>{apod.title}</h3>
