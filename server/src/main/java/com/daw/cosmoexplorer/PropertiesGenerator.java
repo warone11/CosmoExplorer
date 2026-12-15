@@ -53,7 +53,10 @@ public class PropertiesGenerator {
             System.out.println("Introduzca contraseña del email");
             sb.append("spring.mail.password=");
             sb.append(sc.nextLine());
-            sb.append("\nspring.mail.properties.mail.smtp.auth=true\nspring.mail.properties.mail.smtp.starttls.enable=true");
+            sb.append("\nspring.mail.properties.mail.smtp.auth=true\nspring.mail.properties.mail.smtp.starttls.enable=true\n");
+            System.out.println("Introduzca secreto del jwt:\n");
+            sb.append("app.jwt.secret=");
+            sb.append(sc.nextLine());
             try{
                 Files.createDirectory(Path.of("src","main","resources"));
             } catch(IOException e){

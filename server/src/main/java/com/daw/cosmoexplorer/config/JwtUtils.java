@@ -4,6 +4,7 @@ import java.util.Date;
 
 import javax.crypto.SecretKey;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.JwtException;
@@ -14,7 +15,8 @@ import io.jsonwebtoken.security.Keys;
 public class JwtUtils {
 
     // Clave secreta (en producción, guárdala en application.properties o variables de entorno)
-    private final String jwtSecret = "cosmoexplorer_super_secret_key_jwt_2026_secure_enough";
+    @Value("${jwt.secret}")
+    private String jwtSecret;
     private final int jwtExpirationMs = 86400000; // 24 horas
 
     private SecretKey key() {
