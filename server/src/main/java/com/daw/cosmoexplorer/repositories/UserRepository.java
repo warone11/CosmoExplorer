@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import com.daw.cosmoexplorer.model.Role;
 import com.daw.cosmoexplorer.model.User;
 
 public interface UserRepository extends JpaRepository<User, Long> {
@@ -13,5 +14,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmail(String email);
     long countByEnabledTrue();
     long countByEnabledFalse();
-
+    long countByRole(Role role);
 }

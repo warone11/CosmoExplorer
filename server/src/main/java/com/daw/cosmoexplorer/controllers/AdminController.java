@@ -36,28 +36,33 @@ public class AdminController {
         this.statisticsService = statisticsService;
     }
     @GetMapping("/users")
-    public List<User> getAllUsers(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue="20") int size) {
-        return userRepository.findAll(Pageable.ofSize(size).withPage(page)).getContent();
+    public List<User> getAllUsers(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue="20") int size) {
+        var users = userRepository.findAll(Pageable.ofSize(size).withPage(page)).getContent();
+        //remove passwords
+        users.forEach(u->{u.password=null;});
+        return users;
     }
     @GetMapping("/users/{id}")
     public User getUser(@PathVariable Long id) {
         return userRepository.findById(id).orElse(null);
     }
     @PutMapping("users/{id}/role")
-    public ResponseEntity<?> changeRole(@PathVariable Long userId, @RequestBody Long roleId) {
-        User entity = userRepository.findById(userId).orElse(null);
+    public ResponseEntity<?> changeRole(@PathVariable Long id, @RequestBody Long roleId) {
+        User entity = userRepository.findById(id).orElse(null);
         Role role = roleRepository.findById(roleId).orElse(null);
         if (entity == null || role==null) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
+        //last admin FailSafe
+        if(role.name.equals(Role.ROLE_USER)&&entity.role.name.equals(Role.ROLE_ADMIN)&&userRepository.countByRole(role)==1) return new ResponseEntity<>("No se puede cambiar el rol del último administrador",HttpStatusCode.valueOf(400)); 
         entity.role=role;
         userRepository.save(entity);
         
         return new ResponseEntity<>(HttpStatusCode.valueOf(200));
     }
     @PatchMapping("users/{id}/status")
-    public ResponseEntity<?> modifyUser(@PathVariable Long userId, @RequestBody boolean status){
-        User entity = userRepository.findById(userId).orElse(null);
+    public ResponseEntity<?> modifyUser(@PathVariable Long id, @RequestBody boolean status){
+        User entity = userRepository.findById(id).orElse(null);
         if (entity == null) {
             return new ResponseEntity<>(HttpStatusCode.valueOf(404));
         }
