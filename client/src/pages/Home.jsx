@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <>
       <section className="portada">
-        <p className="eyebrow">NASA · Open-Meteo</p>
+        <p className="etiqueta">NASA · Open-Meteo</p>
         <h1>Explora el cosmos y planifica tu noche de observación</h1>
         <p className="portada-texto">
           Descubre las imágenes astronómicas del día y consulta el tiempo

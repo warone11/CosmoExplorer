@@ -138,7 +138,7 @@ a {
   border-radius: 16px;
   background: radial-gradient(ellipse at 50% 0%, rgba(120, 90, 220, 0.3), transparent 65%);
 }
-.eyebrow { 
+.etiqueta { 
     color: var(--accent); 
     text-transform: uppercase; 
     letter-spacing: 0.15em; 
@@ -250,7 +250,7 @@ a {
     align-items: flex-start; 
     gap: 1rem; 
 }
-  .portada { 
+  .portada{ 
     padding: 2.5rem 0.5rem 2rem; 
 }
 }
