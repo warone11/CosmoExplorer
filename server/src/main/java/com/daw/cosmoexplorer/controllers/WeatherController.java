@@ -1,13 +1,12 @@
 package com.daw.cosmoexplorer.controllers;
 
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.daw.cosmoexplorer.clients.WeatherClient;
 import com.daw.cosmoexplorer.dto.WeatherDTO;
-
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController
@@ -18,7 +17,7 @@ public class WeatherController {
         this.weatherClient = weatherClient;
     }
     @GetMapping()
-    public WeatherDTO getValues(@RequestParam float longitude, @RequestParam float latitude, @RequestParam String timezone) {
+    public WeatherDTO getValues(@RequestParam float longitude, @RequestParam float latitude, @RequestParam(defaultValue="auto") String timezone) {
         return weatherClient.getWeather(longitude, latitude, timezone);
     }
     
