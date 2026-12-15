@@ -4,14 +4,14 @@ import FeatureCard from '../components/FeatureCard'
 export default function Home() {
   return (
     <>
-      <section className="hero">
+      <section className="portada">
         <p className="eyebrow">NASA · Open-Meteo</p>
         <h1>Explora el cosmos y planifica tu noche de observación</h1>
-        <p className="hero-text">
+        <p className="portada-texto">
           Descubre las imágenes astronómicas del día y consulta el tiempo
           para saber cuándo conviene mirar al cielo.
         </p>
-        <div className="hero-actions">
+        <div className="portada-acciones">
           <Link to="/galeria" className="btn">Ir a la galería</Link>
           <Link to="/tiempo" className="btn btn-ghost">Ver el tiempo</Link>
         </div>
@@ -20,13 +20,13 @@ export default function Home() {
       <section className="cards">
         <FeatureCard
           to="/galeria"
-          title="Explorador"
+          title="Galería"
           text="Recorre las imágenes y descripciones astronómicas de la NASA."
         />
         <FeatureCard
           to="/tiempo"
           title="Meteorología"
-          text="Consulta las condiciones del cielo y recibe una recomendación."
+          text="Consulta el tiempo y recibe una recomendación."
         />
         <FeatureCard
           to="/login"
