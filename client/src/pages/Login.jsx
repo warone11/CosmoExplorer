@@ -19,8 +19,8 @@ export default function Login() {
     try {
       await login(form.username, form.password)
       navigate('/')
-    } catch {
-      setError('Usuario o contraseña incorrectos')
+    } catch (err) {
+      setError(err.message || 'Usuario o contraseña incorrectos')
     } finally {
       setSending(false)
     }

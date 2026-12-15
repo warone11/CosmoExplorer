@@ -15,7 +15,8 @@ import io.jsonwebtoken.security.Keys;
 public class JwtUtils {
 
     // Clave secreta (en producción, guárdala en application.properties o variables de entorno)
-    @Value("${jwt.secret}")
+    // acepta app.jwt.secret (lo que genera PropertiesGenerator) o jwt.secret (nombre antiguo)
+    @Value("${app.jwt.secret:${jwt.secret}}")
     private String jwtSecret;
     private final int jwtExpirationMs = 86400000; // 24 horas
 

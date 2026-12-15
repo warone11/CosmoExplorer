@@ -1,10 +1,12 @@
 package com.daw.cosmoexplorer.controllers;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.mail.MailException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -18,10 +20,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.daw.cosmoexplorer.config.JwtUtils;
+import com.daw.cosmoexplorer.model.Role;
 import com.daw.cosmoexplorer.model.User;
+import com.daw.cosmoexplorer.repositories.RoleRepository;
 import com.daw.cosmoexplorer.repositories.UserRepository;
 import com.daw.cosmoexplorer.services.AuthTokenService;
-import com.daw.cosmoexplorer.services.EmailService;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -40,34 +43,50 @@ public class AuthController {
     private JwtUtils jwtUtils;
 
     @Autowired
-    private EmailService emailService;
-    
-    @Autowired
     private AuthTokenService authTokenService;
+
+    @Autowired
+    private RoleRepository roleRepository;
 
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody User newUser) {
+        if (newUser.username == null || newUser.username.isBlank()
+                || newUser.email == null || newUser.email.isBlank()
+                || newUser.password == null || newUser.password.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Usuario, correo y contraseña son obligatorios."));
+        }
+
         // Verificar si el usuario o email ya existen
         if (userRepository.existsByUsername(newUser.username)) {
-            return ResponseEntity.badRequest().body("Error: El nombre de usuario ya está en uso.");
+            return ResponseEntity.badRequest().body(Map.of("error", "El nombre de usuario ya está en uso."));
         }
 
         if (userRepository.existsByEmail(newUser.email)) {
-            return ResponseEntity.badRequest().body("Error: El correo electrónico ya está registrado.");
+            return ResponseEntity.badRequest().body(Map.of("error", "El correo electrónico ya está registrado."));
         }
 
-        // Cifrar la contraseña con BCrypt
-        newUser.password=passwordEncoder.encode(newUser.password);
-        
-        // Por defecto, los registros públicos son usuarios normales (puedes asignar el rol ROLE_USER aquí)
-        userRepository.save(newUser);
-        emailService.sendEmail(
-            newUser.email,
-            "¡Bienvenido a CosmoExplorer!",
-            "Hola " + newUser.username + ", tu cuenta se ha creado correctamente."
-        );
+        Role userRole = roleRepository.findByName(Role.ROLE_USER)
+                .orElseThrow(() -> new IllegalStateException("Rol ROLE_USER no encontrado en la base de datos"));
 
-        return ResponseEntity.ok("Usuario registrado exitosamente.");
+        // No nos fiamos de lo que venga en el JSON: rol, estado y fecha los fija el servidor
+        User user = new User();
+        user.username = newUser.username.trim();
+        user.email = newUser.email.trim();
+        user.password = passwordEncoder.encode(newUser.password);
+        user.role = userRole;
+        user.enabled = false; // se activa al confirmar el correo
+        user.createdAt = LocalDateTime.now();
+        userRepository.save(user);
+
+        try {
+            authTokenService.sendAccountConfirmationEmail(user);
+        } catch (MailException e) {
+            return ResponseEntity.ok(Map.of("message",
+                    "Cuenta creada, pero no se pudo enviar el correo de confirmación. Contacta con un administrador."));
+        }
+
+        return ResponseEntity.ok(Map.of("message",
+                "Usuario registrado. Revisa tu correo para activar la cuenta."));
     }
 
     @PostMapping("/login")
@@ -83,12 +102,12 @@ public class AuthController {
         SecurityContextHolder.getContext().setAuthentication(authentication);
         
         // Generar el token JWT
-        String jwt = jwtUtils.generateToken(loginRequest.username);
+        String jwt = jwtUtils.generateToken(authentication.getName());
 
         Map<String, String> response = new HashMap<>();
         response.put("token", jwt);
         response.put("type", "Bearer");
-        response.put("username", loginRequest.username);
+        response.put("username", authentication.getName());
 
         return ResponseEntity.ok(response);
     }

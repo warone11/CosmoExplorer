@@ -45,9 +45,10 @@ export async function apiRequest(path, { method = 'GET', body } = {}) {
 
   if (!response.ok) {
     let message = 'No se ha podido conectar con el servidor'
-    if (response.status === 401) message = 'Tu sesión ha caducado. Inicia sesión de nuevo'
+    // si el backend manda un mensaje propio ({ "error": "..." }) lo mostramos tal cual
+    if (response.status < 500 && data && data.error) message = data.error
+    else if (response.status === 401) message = 'Tu sesión ha caducado. Inicia sesión de nuevo'
     else if (response.status === 403) message = 'No tienes permiso para hacer esto'
-    else if (response.status < 500 && data && data.error) message = data.error
     throw new Error(message)
   }
 

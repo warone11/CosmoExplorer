@@ -78,7 +78,7 @@ public class AuthTokenService {
             VerificationToken vt = new VerificationToken();
             vt.token=UUID.randomUUID().toString();
             vt.purpose=TokenPurpose.PASSWORD_RESET;
-            vt.expiresAt=LocalDateTime.now().plusMinutes(24);
+            vt.expiresAt=LocalDateTime.now().plusMinutes(20);
             vt.used=false;
             vt.user=user;
             tokenRepository.save(vt);
@@ -113,7 +113,7 @@ public class AuthTokenService {
         if (vt.used) {
             throw new IllegalStateException("El token ya fue utilizado");
         }
-        if (vt.expiresAt.isAfter(LocalDateTime.now())) {
+        if (vt.expiresAt.isBefore(LocalDateTime.now())) {
             throw new IllegalStateException("El token ha expirado");
         }
         return vt;
