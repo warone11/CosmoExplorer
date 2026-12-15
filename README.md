@@ -17,8 +17,11 @@ Web application in springboot for managing NASA photos and cheking the weather.
 ```ALTER TABLE favorite MODIFY url VARCHAR(1024) NOT NULL;```
 
 ## Installation - frontend
-1. 
-2. 
+1. Install **node.js** and configure it properly
+2. Check with ```npm -v``` that node is installed
+3. Open a second window with the folder ```client``` as *root*
+4. Execute ```npm install```
+5. Execute ```npm run dev```
 
 ## End points
 ### Admin:
