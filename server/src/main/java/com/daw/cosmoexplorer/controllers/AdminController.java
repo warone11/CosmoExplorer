@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.daw.cosmoexplorer.AdminStatisticsService;
+import com.daw.cosmoexplorer.dto.StatisticsDTO;
 import com.daw.cosmoexplorer.model.Role;
 import com.daw.cosmoexplorer.model.User;
 import com.daw.cosmoexplorer.repositories.RoleRepository;
@@ -27,9 +29,11 @@ import com.daw.cosmoexplorer.repositories.UserRepository;
 public class AdminController {
     final UserRepository userRepository;
     final RoleRepository roleRepository;
-    public AdminController(UserRepository userRepository, RoleRepository roleRepository) {
+    private final AdminStatisticsService statisticsService;
+    public AdminController(UserRepository userRepository, RoleRepository roleRepository,AdminStatisticsService statisticsService) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
+        this.statisticsService = statisticsService;
     }
     @GetMapping("/users")
     public List<User> getAllUsers(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue="20") int size) {
@@ -71,8 +75,8 @@ public class AdminController {
         return new ResponseEntity<>(HttpStatusCode.valueOf(200));
     }
     @GetMapping("/statistics")
-    public String getStatistics() {
-        return "nothing yet";
+    public ResponseEntity<StatisticsDTO> getStatistics() {
+        return ResponseEntity.ok(statisticsService.getStatistics());
     }
     
     
