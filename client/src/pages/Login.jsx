@@ -1,18 +1,39 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
-// Página de inicio de sesión. Por ahora no hace nada, solo muestra el formulario.
+//pagina de inicio de sesión
 export default function Login() {
-  function handleSubmit(e) {
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const [form, setForm] = useState({ username: '', password: '' })
+  const [error, setError] = useState('')
+  const [sending, setSending] = useState(false)
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+
+  async function handleSubmit(e) {
     e.preventDefault()
+    setError('')
+    setSending(true)
+    try {
+      await login(form.username, form.password)
+      navigate('/')
+    } catch {
+      setError('Usuario o contraseña incorrectos')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
     <section className="auth">
       <h1>Iniciar sesión</h1>
       <form onSubmit={handleSubmit}>
-        <label>Usuario<input name="username" required /></label>
-        <label>Contraseña<input name="password" type="password" required /></label>
-        <button className="btn" type="submit">Iniciar sesión</button>
+        <label>Usuario<input name="username" value={form.username} onChange={handleChange} required /></label>
+        <label>Contraseña<input name="password" type="password" value={form.password} onChange={handleChange} required /></label>
+        {error && <p className="status status-error" role="alert">{error}</p>}
+        <button className="btn" type="submit" disabled={sending}>Iniciar sesión</button>
       </form>
       <p className="muted">¿No tienes cuenta? <Link to="/registro">Crear cuenta</Link></p>
     </section>

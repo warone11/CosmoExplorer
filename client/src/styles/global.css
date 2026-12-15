@@ -397,3 +397,217 @@ a {
   font-size: 1.3rem;
   pointer-events: none;
 }
+/* ---------- Tiempo (T14) ---------- */
+.city-search form { display: flex; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.city-search label { display: grid; gap: 0.3rem; font-weight: 600; }
+.city-search input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  min-width: 16rem;
+}
+
+.city-results { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; max-width: 28rem; }
+.city-results button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.7rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.city-results button:hover { 
+  border-color: var(--accent); 
+}
+
+.weather-panel { 
+  margin-top: 2rem; 
+  display: grid; 
+  gap: 2rem; 
+}
+.weather-panel h2 { 
+  margin: 0; 
+}
+.weather-panel h3 { 
+  margin: 0 0 0.8rem; 
+}
+
+.recommendation { 
+  border: 1px solid var(--line); 
+  border-left-width: 6px; 
+  border-radius: 10px; 
+  padding: 1.25rem 1.5rem; 
+  background: var(--surface); 
+}
+
+.recommendation h3 { 
+  margin: 0.2rem 0 0.5rem; 
+  font-size: 1.4rem; 
+}
+
+.recommendation p { 
+  margin: 0.3rem 0; 
+}
+
+.recommendation-buena { 
+  border-left-color: #5fd39a; 
+}
+
+.recommendation-regular { 
+  border-left-color: var(--accent); 
+}
+.recommendation-mala { 
+  border-left-color: #ff8a80; 
+}
+
+.weather-now { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+  gap: 1rem; 
+}
+
+.weather-item { 
+  display: grid; 
+  gap: 0.2rem; 
+  align-content: start; 
+  background: var(--surface); 
+  border: 1px solid var(--line); 
+  border-radius: 10px; 
+  padding: 1rem; 
+}
+
+.weather-item strong { 
+  font-size: 1.5rem; 
+  font-family: var(--font-head); 
+}
+
+.bar { 
+  height: 6px; 
+  border-radius: 3px; 
+  background: var(--line); 
+  overflow: hidden; 
+  margin-top: 0.3rem; 
+}
+
+.bar div { 
+  height: 100%; 
+  background: var(--accent); 
+}
+
+.forecast { 
+  list-style: none; 
+  margin: 0; 
+  padding: 0; 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
+  gap: 1rem; 
+}
+
+.day { 
+  display: grid; 
+  gap: 0.3rem; 
+  align-content: start; 
+  background: var(--surface); 
+  border: 1px solid var(--line); 
+  border-radius: 10px; 
+  padding: 1rem; 
+}
+
+.day strong { 
+  text-transform: capitalize; 
+}
+
+.badge { 
+  justify-self: start; 
+  font-size: 0.85rem; 
+  font-weight: 600; 
+  border-radius: 999px; 
+  padding: 0.15rem 0.7rem; 
+  border: 1px solid; 
+}
+
+.badge-buena { 
+  color: #5fd39a;
+  border-color: #5fd39a; 
+}
+
+.badge-regular { 
+  color: var(--accent); 
+  border-color: var(--accent); 
+}
+
+.badge-mala { 
+  color: #ff8a80; 
+  border-color: #ff8a80; 
+}
+
+/*Admin*/
+.admin h2 { 
+  margin: 2rem 0 1rem; 
+}
+
+.admin-stats { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+  gap: 1rem; 
+}
+
+.stat { 
+  display: grid; 
+  gap: 0.2rem; 
+  background: var(--surface); 
+  border: 1px solid var(--line); 
+  border-radius: 10px; 
+  padding: 1rem; 
+}
+.stat strong { 
+  font-size: 1.8rem; 
+  font-family: var(--font-head); 
+}
+
+.table-wrap { 
+  overflow-x: auto; 
+  border: 1px solid var(--line); 
+  border-radius: 10px; 
+}
+.admin-table { 
+  width: 100%; 
+  min-width: 640px; 
+  border-collapse: collapse; 
+}
+
+.admin-table th,
+.admin-table td { 
+  padding: 0.7rem 1rem; 
+  text-align: left;
+  border-bottom: 1px solid var(--line); 
+}
+
+.admin-table th { 
+  color: var(--muted); 
+  font-weight: 600; 
+  font-size: 0.9rem; 
+}
+
+.admin-table tr:last-child td { 
+  border-bottom: 0; 
+}
+
+.admin-table select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  color-scheme: dark;
+}

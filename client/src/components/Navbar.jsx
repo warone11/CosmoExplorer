@@ -1,10 +1,20 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 export default function Navbar() {
   // open indica si el menú está desplegado en móvil
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
+
+  const { user, isAuthenticated, isAdmin, logout } = useAuth()
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logout()
+    close()
+    navigate('/')
+  }
 
   return (
     <header className="navbar">
@@ -12,7 +22,7 @@ export default function Navbar() {
         <Link to="/" className="brand" onClick={close}>CosmoExplorer</Link>
 
         <button
-        /*Cambia el icono según el estado del menú*/
+        /*cambia el icono según el estado del menú*/
           className="menu-toggle"
           aria-label="Abrir o cerrar el menú"
           aria-expanded={open}
@@ -26,10 +36,22 @@ export default function Navbar() {
             <NavLink to="/" end onClick={close}>Inicio</NavLink>
             <NavLink to="/galeria" onClick={close}>Galería</NavLink>
             <NavLink to="/tiempo" onClick={close}>Tiempo</NavLink>
+            {/*solo los administradores ven este enlace */}
+            {isAdmin && <NavLink to="/admin" onClick={close}>Administración</NavLink>}
           </nav>
+
           <div className="nav-auth">
-            <NavLink to="/login" onClick={close}>Iniciar sesión</NavLink>
-            <NavLink to="/registro" className="btn" onClick={close}>Crear cuenta</NavLink>
+            {isAuthenticated ? (
+              <>
+                <span className="muted">{user.username}</span>
+                <button className="btn btn-ghost" onClick={handleLogout}>Cerrar sesión</button>
+              </>
+            ) : (
+              <>
+                <NavLink to="/login" onClick={close}>Iniciar sesión</NavLink>
+                <NavLink to="/registro" className="btn" onClick={close}>Crear cuenta</NavLink>
+              </>
+            )}
           </div>
         </div>
       </div>

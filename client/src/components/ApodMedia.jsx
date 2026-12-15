@@ -35,7 +35,7 @@ export default function ApodMedia({ apod }) {
   const enlaces = [apod.hdurl, apod.url].filter(Boolean)
   const portada = enlaces.find(esImagen)
 
-  // Buscamos el vídeo en los campos de enlace y, si no está, dentro de la explicación
+  // buscamos el vídeo en los campos de enlace y, si no está, dentro de la explicación
   const directo = enlaces.find((url) => url.includes('youtube.com/embed') || url.includes('player.vimeo.com'))
   const archivoDirecto = enlaces.find(esArchivoVideo)
   const video = directo
@@ -44,7 +44,7 @@ export default function ApodMedia({ apod }) {
       ? { tipo: 'archivo', src: archivoDirecto }
       : buscarVideoEnTexto(apod.explanation)
 
-  // 1. YouTube o Vimeo: se reproduce dentro de la página
+  // youTube se reproduce dentro de la página
   if (video?.tipo === 'iframe') {
     return (
       <iframe
@@ -58,12 +58,12 @@ export default function ApodMedia({ apod }) {
     )
   }
 
-  // 2. Archivo de vídeo: reproductor del navegador
+  // archivo de vídeo reproductor del navegador
   if (video?.tipo === 'archivo') {
     return <video className="apod-media" src={video.src} poster={portada} controls />
   }
 
-  // 3. Sin vídeo reproducible: portada y enlace a la página de NASA de ese día
+  // sin vídeo reproducible portada y enlace a la página de NASA de ese día
   return (
     <>
       {portada && <img className="apod-media" src={portada} alt={apod.title} />}
