@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import SocialLoginButtons from '../components/SocialLoginButtons'
 
 //pagina de inicio de sesión
 export default function Login() {
@@ -35,6 +36,7 @@ export default function Login() {
         {error && <p className="status status-error" role="alert">{error}</p>}
         <button className="btn" type="submit" disabled={sending}>Iniciar sesión</button>
       </form>
+      <SocialLoginButtons />
       <p className="muted">¿No tienes cuenta? <Link to="/registro">Crear cuenta</Link></p>
     </section>
   )

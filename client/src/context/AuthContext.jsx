@@ -34,6 +34,17 @@ export function AuthProvider({ children }) {
     }
   }
 
+  // inicia sesión con un token que ya nos ha dado el backend (login con Google o GitHub)
+  async function loginWithToken(token) {
+    tokenStorage.set(token)
+    try {
+      setUser(await authService.me())
+    } catch (e) {
+      tokenStorage.clear()
+      throw e
+    }
+  }
+
   function logout() {
     tokenStorage.clear()
     setUser(null)
@@ -44,7 +55,7 @@ export function AuthProvider({ children }) {
   const isAdmin = roleName === 'ROLE_ADMIN'
 
   return (
-    <AuthContext.Provider value={{ user, loading, isAdmin, isAuthenticated: !!user, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, isAdmin, isAuthenticated: !!user, login, loginWithToken, logout }}>
       {children}
     </AuthContext.Provider>
   )
