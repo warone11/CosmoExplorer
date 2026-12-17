@@ -6,6 +6,7 @@ import Gallery from './pages/Gallery'
 import Weather from './pages/Weather'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import OAuthCallback from './pages/OAuthCallback'
 import NotFound from './pages/NotFound'
 import ApodDetail from './pages/ApodDetail'
 import AdminRoute from './components/AdminRoute'
@@ -35,6 +36,7 @@ export default function App() {
           {/* Página que recibe el token tras autenticarse con OAuth2 */}
           <Route path="/oauth2/callback" element={<OAuthCallback />}/>
           <Route path="/registro" element={<Register />} />
+          <Route path="/oauth2/callback" element={<OAuthCallback />} />
           <Route path="/favoritos" element={<ProtectedRoute><Favorites /></ProtectedRoute>} />
           <Route path="/colecciones" element={<ProtectedRoute><Collections /></ProtectedRoute>} />
           <Route path="/colecciones/:id" element={<ProtectedRoute><CollectionDetail /></ProtectedRoute>} />

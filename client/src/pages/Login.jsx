@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import SocialLoginButtons from '../components/SocialLoginButtons'
 
 //pagina de inicio de sesión
 export default function Login() {

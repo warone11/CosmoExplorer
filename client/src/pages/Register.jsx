@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { authService } from '../services/authService'
+import SocialLoginButtons from '../components/SocialLoginButtons'
 
 // Página de registro: crea la cuenta y avisa de que hay que confirmar el correo.
 export default function Register() {
@@ -38,6 +39,7 @@ export default function Register() {
         {message && <p className="status" role="status">{message}</p>}
         <button className="btn" type="submit" disabled={sending}>Crear cuenta</button>
       </form>
+      <SocialLoginButtons />
       <p className="muted">¿Ya tienes cuenta? <Link to="/login">Iniciar sesión</Link></p>
     </section>
   )

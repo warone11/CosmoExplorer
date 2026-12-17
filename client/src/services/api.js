@@ -1,5 +1,9 @@
 export const API_URL = '/api'
 
+// dirección del backend para iniciar el login con Google/GitHub (el navegador navega a ella directamente,
+// no pasa por el proxy de Vite). Se puede cambiar con VITE_BACKEND_URL en un archivo .env
+export const BACKEND_URL = import.meta.env.VITE_BACKEND_URL ?? 'http://localhost:8080'
+
 const TOKEN_KEY = 'cosmo_token'
 
 // guarda, lee y borra el token de sesión (JWT) en el navegador
