@@ -16,6 +16,8 @@ import Favorites from './pages/Favorites'
 import Collections from './pages/Collections'
 import CollectionDetail from './pages/CollectionDetail'
 import Community from './pages/Community'
+import OAuthCallback from './pages/OAuthCallback'
+
 
 export default function App() {
   const location = useLocation()
@@ -30,6 +32,8 @@ export default function App() {
           <Route path="/galeria/:date" element={<ApodDetail />} />
           <Route path="/tiempo" element={<Weather />} />
           <Route path="/login" element={<Login />} />
+          {/* Página que recibe el token tras autenticarse con OAuth2 */}
+          <Route path="/oauth2/callback" element={<OAuthCallback />}/>
           <Route path="/registro" element={<Register />} />
           <Route path="/favoritos" element={<ProtectedRoute><Favorites /></ProtectedRoute>} />
           <Route path="/colecciones" element={<ProtectedRoute><Collections /></ProtectedRoute>} />
@@ -37,6 +41,8 @@ export default function App() {
           <Route path="/comunidad" element={<ProtectedRoute><Community /></ProtectedRoute>} />
           <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
           <Route path="*" element={<NotFound />} />
+          {/* Ruta que recibe la respuesta de OAuth2 */}
+          <Route path="/oauth2/callback"element={<OAuthCallback/>}/>
         </Routes>
         </ErrorBoundary>
       </main>

@@ -34,6 +34,60 @@ export function AuthProvider({ children }) {
     }
   }
 
+  // Inicia sesión utilizando el token JWT recibido desde OAuth2.
+  async function loginWithOAuth(token) {
+
+    // Guardamos el token de autenticación en el navegador.
+    tokenStorage.set(token)
+
+    try {
+
+      // Recuperamos los datos del usuario autenticado desde Spring Boot.
+      const currentUser = await authService.me()
+
+      // Actualizamos el usuario global de la aplicación.
+      setUser(currentUser)
+
+    } catch (e) {
+
+      // Si falla la autenticación, eliminamos el token guardado.
+      tokenStorage.clear()
+
+      // Dejamos la sesión sin usuario autenticado.
+      setUser(null)
+
+      // Propagamos el error para que la página pueda mostrarlo.
+      throw e
+    }
+  }
+
+// Inicia sesión utilizando el JWT generado por OAuth2.
+  async function loginWithOAuth(token) {
+
+    // Guardamos el token recibido desde Spring Boot.
+    tokenStorage.set(token)
+
+    try {
+      // Recuperamos los datos del usuario autenticado.
+      const currentUser = await authService.me()
+
+      if (!currentUser?.username) {
+        throw new Error('No se pudo identificar al usuario')
+      }
+
+      setUser(currentUser)
+
+    } catch (e) {
+
+      // Si el token no es válido, eliminamos la sesión.
+      tokenStorage.clear()
+      setUser(null)
+      throw e
+    }
+}
+
+
+
   function logout() {
     tokenStorage.clear()
     setUser(null)
@@ -44,9 +98,9 @@ export function AuthProvider({ children }) {
   const isAdmin = roleName === 'ROLE_ADMIN'
 
   return (
-    <AuthContext.Provider value={{ user, loading, isAdmin, isAuthenticated: !!user, login, logout }}>
-      {children}
-    </AuthContext.Provider>
+  <AuthContext.Provider value={{user,loading,isAdmin,isAuthenticated: !!user,login,loginWithOAuth,logout}}>      
+  {children}
+  </AuthContext.Provider>
   )
 }
 
